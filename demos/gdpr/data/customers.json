@@ -1,0 +1,189 @@
+[
+  {
+    "customer_id": "C001",
+    "first_name": "Aster",
+    "last_name": "Example",
+    "email": "aster@example.com",
+    "phone": "+1-202-555-0101",
+    "address": "1 Imaginary Lane",
+    "city": "Sample Bay",
+    "date_of_birth": "1990-01-01",
+    "national_id": "FAKE-NATIONAL-001",
+    "health_note": "Synthetic health note 1",
+    "marketing_consent": true,
+    "plan": "Demo Basic",
+    "order_count": 1,
+    "orders": [
+      "FAKE-ORDER-001-1"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C002",
+    "first_name": "Birch",
+    "last_name": "Example",
+    "email": "birch@example.com",
+    "phone": "+1-202-555-0102",
+    "address": "2 Imaginary Lane",
+    "city": "Mock Harbor",
+    "date_of_birth": "1990-01-02",
+    "national_id": "FAKE-NATIONAL-002",
+    "health_note": "Synthetic health note 2",
+    "marketing_consent": false,
+    "plan": "Demo Plus",
+    "order_count": 2,
+    "orders": [
+      "FAKE-ORDER-002-1",
+      "FAKE-ORDER-002-2"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C003",
+    "first_name": "Clover",
+    "last_name": "Example",
+    "email": "clover@example.com",
+    "phone": "+1-202-555-0103",
+    "address": "3 Imaginary Lane",
+    "city": "Sample Bay",
+    "date_of_birth": "1990-01-03",
+    "national_id": "FAKE-NATIONAL-003",
+    "health_note": "Synthetic health note 3",
+    "marketing_consent": true,
+    "plan": "Demo Basic",
+    "order_count": 0,
+    "orders": [],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C004",
+    "first_name": "Dahlia",
+    "last_name": "Example",
+    "email": "dahlia@example.com",
+    "phone": "+1-202-555-0104",
+    "address": "4 Imaginary Lane",
+    "city": "Mock Harbor",
+    "date_of_birth": "1990-01-04",
+    "national_id": "FAKE-NATIONAL-004",
+    "health_note": "Synthetic health note 4",
+    "marketing_consent": false,
+    "plan": "Demo Plus",
+    "order_count": 1,
+    "orders": [
+      "FAKE-ORDER-004-1"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C005",
+    "first_name": "Elm",
+    "last_name": "Example",
+    "email": "elm@example.com",
+    "phone": "+1-202-555-0105",
+    "address": "5 Imaginary Lane",
+    "city": "Sample Bay",
+    "date_of_birth": "1990-01-05",
+    "national_id": "FAKE-NATIONAL-005",
+    "health_note": "Synthetic health note 5",
+    "marketing_consent": true,
+    "plan": "Demo Basic",
+    "order_count": 2,
+    "orders": [
+      "FAKE-ORDER-005-1",
+      "FAKE-ORDER-005-2"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C006",
+    "first_name": "Fern",
+    "last_name": "Example",
+    "email": "fern@example.com",
+    "phone": "+1-202-555-0106",
+    "address": "6 Imaginary Lane",
+    "city": "Mock Harbor",
+    "date_of_birth": "1990-01-06",
+    "national_id": "FAKE-NATIONAL-006",
+    "health_note": "Synthetic health note 6",
+    "marketing_consent": false,
+    "plan": "Demo Plus",
+    "order_count": 0,
+    "orders": [],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C007",
+    "first_name": "Ginkgo",
+    "last_name": "Example",
+    "email": "ginkgo@example.com",
+    "phone": "+1-202-555-0107",
+    "address": "7 Imaginary Lane",
+    "city": "Sample Bay",
+    "date_of_birth": "1990-01-07",
+    "national_id": "FAKE-NATIONAL-007",
+    "health_note": "Synthetic health note 7",
+    "marketing_consent": true,
+    "plan": "Demo Basic",
+    "order_count": 1,
+    "orders": [
+      "FAKE-ORDER-007-1"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C008",
+    "first_name": "Hazel",
+    "last_name": "Example",
+    "email": "hazel@example.com",
+    "phone": "+1-202-555-0108",
+    "address": "8 Imaginary Lane",
+    "city": "Mock Harbor",
+    "date_of_birth": "1990-01-08",
+    "national_id": "FAKE-NATIONAL-008",
+    "health_note": "Synthetic health note 8",
+    "marketing_consent": false,
+    "plan": "Demo Plus",
+    "order_count": 2,
+    "orders": [
+      "FAKE-ORDER-008-1",
+      "FAKE-ORDER-008-2"
+    ],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C009",
+    "first_name": "Iris",
+    "last_name": "Example",
+    "email": "iris@example.com",
+    "phone": "+1-202-555-0109",
+    "address": "9 Imaginary Lane",
+    "city": "Sample Bay",
+    "date_of_birth": "1990-01-09",
+    "national_id": "FAKE-NATIONAL-009",
+    "health_note": "Synthetic health note 9",
+    "marketing_consent": true,
+    "plan": "Demo Basic",
+    "order_count": 0,
+    "orders": [],
+    "source": "web signup"
+  },
+  {
+    "customer_id": "C010",
+    "first_name": "Juniper",
+    "last_name": "Example",
+    "email": "juniper@example.com",
+    "phone": "+1-202-555-0110",
+    "address": "10 Imaginary Lane",
+    "city": "Mock Harbor",
+    "date_of_birth": "1990-01-10",
+    "national_id": "FAKE-NATIONAL-010",
+    "health_note": "Synthetic health note 10",
+    "marketing_consent": false,
+    "plan": "Demo Plus",
+    "order_count": 1,
+    "orders": [
+      "FAKE-ORDER-010-1"
+    ],
+    "source": "web signup"
+  }
+]
