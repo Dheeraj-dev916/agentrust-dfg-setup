@@ -7,10 +7,14 @@ CUSTOMERS_PATH = ROOT / "data" / "customers.json"
 
 
 def mask(field, value):
+    text = str(value)
     if field == "email":
-        local, _, domain = value.partition("@")
-        return f"{local[:1]}***@{domain}"
-    return f"***{value[-4:]}"
+        local, sep, domain = text.partition("@")
+        if sep:
+            return f"{local[:1]}***@{domain}"
+    if len(text) <= 4:
+        return "***"
+    return f"***{text[-4:]}"
 
 
 class Gateway:

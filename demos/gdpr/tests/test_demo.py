@@ -5,9 +5,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+DEMO_ROOT = Path(__file__).resolve().parents[1]
+if str(DEMO_ROOT) not in sys.path:
+    sys.path.insert(0, str(DEMO_ROOT))
+
 from access_request import CONTROLLER_INPUT, write_report
 from audit_log import ROOT, pseudonym, verify_chain
-from gateway import Gateway
+from gateway import Gateway, mask
 from verify import contains_raw_values
 
 
@@ -95,3 +99,11 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(verify_chain(self.log), 2)
         self.log.write_text(json.dumps(records[0]) + "\nnull\n")
         self.assertEqual(verify_chain(self.log), 2)
+
+    def test_mask_handles_short_and_non_string_values(self):
+        self.assertEqual(mask("email", "clover@example.com"), "c***@example.com")
+        self.assertEqual(mask("phone", "+1-202-555-0103"), "***0103")
+        self.assertEqual(mask("phone", "abc"), "***")
+        self.assertEqual(mask("phone", "abcd"), "***")
+        self.assertEqual(mask("phone", 12345), "***2345")
+        self.assertEqual(mask("phone", 12), "***")

@@ -5,7 +5,7 @@ This demo shows what a support agent can see, what gets logged, and how a privac
 ## Setup steps
 
 1. Install Python 3.10 or newer. No extra packages or account credentials are needed.
-2. Clone the repo and run `./demos/gdpr/run_demo.sh` from its root. The runner tries to open the demo in your browser. You can also open `demos/gdpr/out/showcase.html` yourself or pass `--no-browser` to skip opening it.
+2. Clone the repo and run `./demos/gdpr/run_demo.sh` from its root (on Windows PowerShell/CMD, run `python showcase.py` from `demos/gdpr`). The runner tries to open the demo in your browser. You can also open `demos/gdpr/out/showcase.html` yourself or pass `--no-browser` to skip opening it.
 3. From `demos/gdpr`, run `python3 access_request.py --customer C003 --approved-by "Privacy Officer"` to make a separate access request. The report is in `out/`.
 4. Run `python3 verify.py` from the same folder to check the log for tampering. The runner also writes `out/findings.md`.
 

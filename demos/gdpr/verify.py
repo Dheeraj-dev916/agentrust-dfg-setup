@@ -55,7 +55,15 @@ def tamper_test(records):
 
 
 def write_findings(records, customer):
-    lookup, contact, denied, search, blocked, access = records[-6:]
+    expected_lookup = dict.fromkeys(("first_name", "city", "plan"), "allow")
+    start = next(
+        (i for i in range(len(records) - 6, -1, -1)
+         if records[i].get("tool") == "lookup_customer" and records[i].get("decisions") == expected_lookup),
+        None,
+    )
+    if start is None:
+        raise ValueError("Scenario evidence differs from the expected policy or data copy")
+    lookup, contact, denied, search, blocked, access = records[start:start + 6]
     report = f"access_report_{pseudonym(customer['customer_id'])}"
     report_data = json.loads((ROOT / "out" / f"{report}.json").read_text())
     if (lookup["decisions"] != dict.fromkeys(("first_name", "city", "plan"), "allow")

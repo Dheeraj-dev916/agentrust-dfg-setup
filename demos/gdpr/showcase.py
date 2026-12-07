@@ -57,6 +57,7 @@ def main():
     parser.add_argument("--no-browser", action="store_true", help="Build the browser view without opening it")
     args = parser.parse_args()
 
+    LOG_PATH.unlink(missing_ok=True)
     results = agent.main()
     output = ROOT / "out"
     actor = "Privacy Officer"
