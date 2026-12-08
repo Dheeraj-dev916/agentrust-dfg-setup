@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenTrust · GDPR demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: oklch(25% .021 172);
+      background: oklch(98% .015 92);
+      --border: oklch(86% .023 167);
+      --muted: oklch(43% .034 171);
+      --accent: oklch(40% .087 168);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { width: min(66rem, 100% - 2rem); margin-inline: auto; }
+    header { padding: 3.5rem 0 2rem; }
+    h1 { max-width: 17ch; margin: .4rem 0 .8rem; font-size: 3rem; line-height: 1.03; letter-spacing: -.05em; }
+    h2 { margin: 0 0 .4rem; font-size: 1.6rem; letter-spacing: -.025em; }
+    h3 { margin: 0 0 .6rem; font-size: 1rem; }
+    p { max-width: 65ch; line-height: 1.55; }
+    p, small { color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.5rem; }
+    section { border-top: 1px solid var(--border); padding: 1.7rem 0 2.1rem; }
+    section > p { margin-top: 0; margin-bottom: 1.3rem; }
+    details { border-bottom: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 650; padding: .85rem .65rem; }
+    summary:hover { background: oklch(95% .023 166); }
+    summary small { margin-left: .6rem; font-weight: 450; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pair { display: grid; grid-template-columns: 1fr 1.45fr; gap: 1.6rem; padding: .75rem .65rem; }
+    .pair > div { min-width: 0; }
+    pre {
+      margin: 0 0 1rem; padding: 1rem; max-height: 27rem; overflow: auto;
+      background: oklch(95% .018 166); border: 1px solid var(--border);
+      border-radius: .45rem; white-space: pre-wrap; overflow-wrap: anywhere;
+      font: .88rem/1.55 ui-monospace, monospace;
+    }
+    ul { padding: 0; list-style: none; margin: 0 0 1rem; }
+    li { padding: .38rem 0; }
+    .decisions li { display: flex; justify-content: space-between; gap: 1rem; }
+    .checks strong { display: inline-block; margin-right: .35rem; }
+    .comparison {
+      width: 100%; border-collapse: collapse; margin: 0 0 1.5rem;
+      font-size: .92rem; text-align: left;
+    }
+    .comparison th, .comparison td { padding: .65rem .75rem; border-bottom: 1px solid var(--border); }
+    .comparison thead { background: oklch(95% .023 166); }
+    .comparison tbody th { font-weight: 550; }
+    .status { display: inline-block; border-radius: .25rem; padding: .16rem .38rem; font-weight: 700; }
+    .status.allow { background: oklch(94% .043 165); }
+    .status.redact { background: oklch(94% .05 87); }
+    .status.deny { background: oklch(94% .041 32); }
+    .received { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+    .received code { overflow-wrap: anywhere; }
+    .hidden-value { width: 3.5rem; height: .7rem; background: oklch(35% .022 172); border-radius: .13rem; }
+    .allow { color: var(--accent); }
+    .redact { color: oklch(43% .09 66); }
+    .deny { color: oklch(43% .12 30); }
+    footer { border-top: 1px solid var(--border); padding: .75rem 0 2rem; }
+    @media (max-width: 40rem) {
+      header { padding-top: 2rem; }
+      h1 { font-size: 2.25rem; }
+      .pair { grid-template-columns: 1fr; gap: .5rem; }
+      .comparison th, .comparison td { padding-inline: .35rem; }
+      .hidden-value { width: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <small>AgenTrust / GDPR demo</small>
+    <h1>What can the support agent see?</h1>
+    <p>Follow a synthetic customer through a support lookup, the signed audit trail, and a privacy officer’s access request.</p>
+    <nav aria-label="Walkthrough">
+      <a href="#agent">Agent view</a>
+      <a href="#audit">Audit trail</a>
+      <a href="#access">Access request</a>
+    </nav>
+  </header>
+  <main>
+    <section id="agent">
+      <h2>Agent view</h2>
+      <p>Here’s what the agent asked for across three lookups for the same customer.</p>
+      <table class="comparison">
+        <thead><tr><th scope="col">Requested field</th><th scope="col">Policy</th><th scope="col">What the agent received</th></tr></thead>
+        <tbody>$comparison</tbody>
+      </table>
+      <h3>Tool calls</h3>
+      $lookups
+    </section>
+    <section id="audit">
+      <h2>Audit trail</h2>
+      <p>The gateway recorded every call, including denials. Verification edited and deleted records in temporary copies of the log.</p>
+      <ul class="checks">$checks</ul>
+      <details><summary>Inspect this run’s six audit records</summary>$audit</details>
+    </section>
+    <section id="access">
+      <h2>Access request</h2>
+      <p>The privacy officer’s approved read produced a full copy for one customer. The approval and read appear in audit record #$access_index.</p>
+      <details><summary>View the full synthetic record</summary>$copy</details>
+      <details><summary>View what the controller still needs to complete</summary>$information</details>
+      <p><a href="$report_file">Open the Markdown report</a> · <a href="findings.md">Open the findings</a></p>
+    </section>
+  </main>
+  <footer><p>Synthetic data and simulated controls. The controller assembles the final access response.</p></footer>
+</body>
+</html>
