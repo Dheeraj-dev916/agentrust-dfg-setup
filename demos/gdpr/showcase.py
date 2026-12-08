@@ -79,7 +79,7 @@ def main():
         f'<li><strong class="allow">PASS</strong> {escape(line.removeprefix("PASS "))}</li>'
         for line in verification.stdout.splitlines() if line.startswith("PASS ")
     )
-    template = Template((ROOT / "showcase.html").read_text())
+    template = Template((ROOT / "showcase.html").read_text(encoding="utf-8"))
     page = output / "showcase.html"
     page.write_text(template.substitute(
         comparison=field_comparison(results[:3]),

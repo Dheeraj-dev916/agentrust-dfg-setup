@@ -80,7 +80,7 @@ class DemoTests(unittest.TestCase):
         for field in ("purposes", "recipients", "retention"):
             self.assertEqual(information[field], CONTROLLER_INPUT)
         self.assertEqual(information["source"], customer["source"])
-        markdown = report.with_suffix(".md").read_text()
+        markdown = report.with_suffix(".md").read_text(encoding="utf-8")
         self.assertEqual(json.loads(markdown.split("```")[1].removeprefix("json\n")), customer)
         self.assertIn(information["rights"], markdown)
         record, = self.records()

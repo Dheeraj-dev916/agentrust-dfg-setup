@@ -88,7 +88,7 @@ Verdicts apply to the mechanisms exercised by the demo.
 | Art. 25 by design and default | Audit {denied['index']} and {blocked['index']} and default-deny tests. Protected fields, unknown fields and agent access requests were blocked. | Confirmed for the demo policy |
 | Art. 15 access | Audit {access['index']} and [data copy]({report}.md). The verified copy contains every field for the chosen subject. Controller details remain pending. | Downgraded to data-copy support |
 | Art. 5(1)(e) / Art. 17 log tension | `audit.jsonl` passed the raw-value scan. Subject pseudonyms remain linkable. Retention and erasure handling were outside the exercise. | Downgraded to reduced log exposure |
-""")
+""", encoding="utf-8")
 
 
 def main():

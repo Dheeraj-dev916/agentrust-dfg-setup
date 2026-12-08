@@ -5,9 +5,11 @@ This demo shows what a support agent can see, what gets logged, and how a privac
 ## Setup steps
 
 1. Install Python 3.10 or newer. No extra packages or account credentials are needed.
-2. Clone the repo and run `./demos/gdpr/run_demo.sh` from its root (on Windows PowerShell/CMD, run `python showcase.py` from `demos/gdpr`). The runner tries to open the demo in your browser. You can also open `demos/gdpr/out/showcase.html` yourself or pass `--no-browser` to skip opening it.
+2. Run `./demos/gdpr/run_demo.sh` from the repo root. In Windows PowerShell or CMD, run `python demos/gdpr/showcase.py` instead. Each showcase run replaces `out/audit.jsonl` with a fresh six-record audit trail. Pass `--no-browser` to generate the page without opening it, then open `demos/gdpr/out/showcase.html` manually.
 3. From `demos/gdpr`, run `python3 access_request.py --customer C003 --approved-by "Privacy Officer"` to make a separate access request. The report is in `out/`.
-4. Run `python3 verify.py` from the same folder to check the log for tampering. The runner also writes `out/findings.md`.
+4. Run `python3 verify.py --findings` from the same folder to check the audit chain, run the tamper and raw-value checks, and regenerate `out/findings.md`. The standalone access request in step 3 adds a record to the chain. On Windows, use `python` in steps 3 and 4.
+
+Run the tests from the repo root with `python3 -m unittest discover -s demos/gdpr/tests` (use `python` on Windows).
 
 For a client walkthrough, open the masked email lookup, show the two tamper checks, then open the approved access report.
 

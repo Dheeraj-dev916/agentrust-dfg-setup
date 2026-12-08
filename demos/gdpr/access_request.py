@@ -28,7 +28,8 @@ def write_report(gateway, customer_id, approved_by, output):
     report.with_suffix(".md").write_text(
         "# Access request\n\n## Data copy\n\n```json\n" + json.dumps(data, indent=2)
         + "\n```\n\n## Supplementary information\n\n"
-        + "".join(f"- **{key.title()}** — {value}\n" for key, value in information.items())
+        + "".join(f"- **{key.title()}** — {value}\n" for key, value in information.items()),
+        encoding="utf-8",
     )
     return report
 
