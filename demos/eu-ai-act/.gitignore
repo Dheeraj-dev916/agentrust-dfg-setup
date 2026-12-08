@@ -1,0 +1,3 @@
+# Python's cache files, made when demo/tests are ran
+__pycache__/
+*.pyc
