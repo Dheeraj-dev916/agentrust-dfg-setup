@@ -1,0 +1,82 @@
+{
+  "cmcp_version": "1.0",
+  "trace": {
+    "eat_profile": "tag:agentrust-io.com,2026:trace-v0.2",
+    "iat": 1796767894,
+    "subject": "spiffe://cmcp.gateway/tee/94f80319450e23ea",
+    "runtime": {
+      "platform": "software-only",
+      "measurement": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "firmware_version": "software-only-dev-mode"
+    },
+    "policy": {
+      "bundle_hash": "sha256:e5b449d06b65e35560a16425423ac9ab8f0da27734f8c1ce281d6149e9faadda",
+      "enforcement_mode": "advisory",
+      "version": "eu-ai-act-demo-v0.1"
+    },
+    "data_class": "public",
+    "tool_transcript": {
+      "hash": "sha256:180e9815054d51df48f3c530b0cefa82224a93d7fca8267967e73430dd745393",
+      "call_count": 1,
+      "entries": [
+        {
+          "tool_name": "exampleco.opening_hours",
+          "data_class": "public",
+          "decision": "allow"
+        }
+      ]
+    },
+    "cnf": {
+      "jwk": {
+        "kty": "OKP",
+        "crv": "Ed25519",
+        "x": "lPgDGUUOI-rPlzTM4a7FnrU7F-iBpZfPdGRAGc_BQ64",
+        "kid": "cmcp-94f80319"
+      }
+    }
+  },
+  "gateway": {
+    "session_id": "a3ce67f3-f7a8-4138-8d84-fcd193593cbb",
+    "gateway_version": "0.7.1",
+    "sequence_number": 1,
+    "audit_chain": {
+      "root": "65e1ab9e67d10c1f4043f288bc10bb66805143f8affa33d7b087d4c0dc0a9cd0",
+      "tip": "180e9815054d51df48f3c530b0cefa82224a93d7fca8267967e73430dd745393",
+      "length": 3
+    },
+    "call_summary": {
+      "tool_calls_total": 1,
+      "tool_calls_allowed": 1,
+      "tool_calls_denied": 0,
+      "tool_calls_faulted": 0,
+      "tools_invoked": [
+        "exampleco.opening_hours"
+      ],
+      "session_max_sensitivity": "public",
+      "call_graph_summary": {
+        "compliance_domains_touched": [
+          "internal"
+        ],
+        "cross_boundary_events": [],
+        "edges_represent": "Edges represent temporal adjacency (call order), not data provenance. A -> B means B was called immediately after A within this session."
+      }
+    },
+    "catalog": {
+      "hash": "sha256:5457fec0a10f49f2bafbdbb5c782a9c624dc223e466cc6e23f35e5a265ced101",
+      "drift_detected": false
+    },
+    "attestation_generated_at": "2026-12-08T22:11:31.822521+00:00",
+    "attestation_validity_seconds": 86400,
+    "attestation_stale": false,
+    "catalog_exceptions": [],
+    "call_log_summary": {
+      "total_calls": 1,
+      "tools_called": [
+        "exampleco.opening_hours"
+      ],
+      "suspicious_sequences_detected": 0
+    },
+    "kill_switch_triggered": false
+  },
+  "signature": "r9Zm84CmHHwG4kLqjr90zdHqcLblBrl6DyeZAudFxia-jxUKl_KUv4CsVdW2fpLhf6l6FOCF-ocs2UQYTb9FAA"
+}
