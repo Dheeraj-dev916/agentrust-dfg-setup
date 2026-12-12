@@ -1,0 +1,10 @@
+# cMCP Runtime config for the optional EU AI Act demo run.
+# Based on the startup-tpm quickstart in agentrust-io/integrations.
+# Run `cmcp start` from inside this cmcp/ folder: the paths below are
+# resolved from the folder you start it in.
+policy_bundle_path: ./policy
+catalog_path: ./catalog.json
+listen_addr: 127.0.0.1:8444  # loopback only; 8444 so it does not clash with the quickstart's 8443
+attestation:
+  provider: auto
+  enforcement_mode: advisory
