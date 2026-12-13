@@ -1,0 +1,4 @@
+# Preserve exact bytes for hash-sensitive configuration files.
+cmcp/policies/* -text
+cmcp/catalog.json -text
+cmcp/approved-hashes.json -text

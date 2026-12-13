@@ -1,0 +1,22 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Generated evidence
+output/
+*.log
+
+# Secrets and private keys
+.env
+.env.*
+*.pem
+*.key
+.venv-backup/

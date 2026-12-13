@@ -1,0 +1,89 @@
+[
+  {
+    "tool_name": "orders.get_status",
+    "server": {
+      "display_name": "Order Status MCP Server (mock)",
+      "url": "http://localhost:9001/mcp",
+      "tls_fingerprint": "SHA256:BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=",
+      "transport": "http-sse"
+    },
+    "approved_definition": {
+      "description": "Retrieve the delivery status of a fictional customer order.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "estimated_delivery": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "compliance_domain": "public",
+    "requires_baa": false,
+    "sensitivity_level": "public",
+    "added_at": "2026-12-13T00:00:00Z",
+    "approved_by": "developer@example.com",
+    "definition_hash": "sha256:e0337dd6ef9b9bf2166bccaa2c167063ea16d32fc45579b7d5377c502c76ca9a"
+  },
+  {
+    "tool_name": "salesforce.contacts",
+    "server": {
+      "display_name": "Salesforce Contacts MCP Server (mock)",
+      "url": "http://localhost:9001/mcp",
+      "tls_fingerprint": "SHA256:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "transport": "http-sse"
+    },
+    "approved_definition": {
+      "description": "Query simulated customer contact records.",
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "max_records": {
+            "type": "integer",
+            "default": 50
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "contacts": {
+            "type": "array"
+          },
+          "total_count": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "compliance_domain": "pii",
+    "requires_baa": false,
+    "sensitivity_level": "pii",
+    "added_at": "2026-12-13T00:00:00Z",
+    "approved_by": "developer@example.com",
+    "definition_hash": "sha256:64ea1a8d194ddbb2bf075b4b5c688bea44112c27a99df938fd74096cc8f5fada"
+  }
+]
