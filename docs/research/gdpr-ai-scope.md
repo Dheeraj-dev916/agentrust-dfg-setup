@@ -1,6 +1,6 @@
 # GDPR AI Governance Scope and Legal Basis Research
 
-> **_[!IMPORTANT]_**
+> [!IMPORTANT]
 >
 > **Not legal advice.** This document is technical research written by student volunteers for the AgenTrust open-source project. It is not legal advice, and it does not certify or guarantee compliance with the GDPR or any other law. Consult a qualified lawyer or Data Protection Officer before relying on it.
 >
