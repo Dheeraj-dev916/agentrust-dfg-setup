@@ -1,0 +1,32 @@
+{
+  "default": "deny",
+  "fields": {
+    "customer_id": "public",
+    "first_name": "public",
+    "last_name": "personal",
+    "email": "personal",
+    "phone": "personal",
+    "address": "personal",
+    "city": "public",
+    "date_of_birth": "personal",
+    "national_id": "restricted",
+    "health_note": "special_category",
+    "marketing_consent": "personal",
+    "plan": "public",
+    "order_count": "public",
+    "orders": "personal",
+    "source": "personal"
+  },
+  "support": {
+    "role": "support_agent",
+    "purpose": "customer_support",
+    "tools": ["lookup_customer", "search_customers"],
+    "allow_classification": "public",
+    "redact_fields": ["email", "phone"]
+  },
+  "access_request": {
+    "role": "privacy_officer",
+    "purpose": "subject_access",
+    "require_human_approval": true
+  }
+}
