@@ -1,0 +1,14 @@
+{
+  "container_image_digest": "sha256:60170755acb509f73106526cb326a3c7e24815acc3489702837fd428b2480e32",
+  "base_image_digest": null,
+  "slsa_provenance": null,
+  "sbom": {
+    "format": "cyclonedx",
+    "schema_version": "CycloneDX 1.6",
+    "document_id": "urn:uuid:3c14cc9b-bdeb-542a-8d71-3944594418a1",
+    "sbom_hash": "sha256:88cce3e08227ae6a98216d983e5784b182379ff797eb546cf3cff9b9bbb57cdb",
+    "sbom_uri": "evidence/sbom.cdx.json"
+  },
+  "mcp_servers": [],
+  "bound_at": "2026-12-15T17:09:35.930058Z"
+}

@@ -1,0 +1,17 @@
+namespace NISTDemo {
+    entity Agent;
+
+    entity Resource;
+
+    action "SearchPublicDocuments" appliesTo {
+        principal: [Agent],
+        resource: [Resource],
+        context: {}
+    };
+
+    action "ExportRestrictedRecords" appliesTo {
+        principal: [Agent],
+        resource: [Resource],
+        context: {}
+    };
+}

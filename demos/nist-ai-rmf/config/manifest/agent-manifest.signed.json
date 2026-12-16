@@ -1,0 +1,106 @@
+{
+  "agent_id": "spiffe://agentrust-demo.local/agent/research-agent",
+  "issuer": "spiffe://agentrust-demo.local/issuer/nist-demo",
+  "issued_at": "2026-12-15T15:35:54Z",
+  "expires_at": "2027-01-14T15:35:54Z",
+  "profile": "composition-only",
+  "unbound_artifacts": [
+    "system_prompt",
+    "model_identity",
+    "rag_corpus",
+    "memory_baseline",
+    "decision_trace",
+    "delegation_chain",
+    "hitl_record"
+  ],
+  "artifacts": {
+    "policy_bundle": {
+      "hash": "sha256:6d682e7cb965bb5da93d4e5c015b685b1868f5af6ddee73d7a61de5adaaa78e0",
+      "policy_language": "cedar",
+      "version": "0.1.0",
+      "enforcement_mode": "enforce",
+      "scope": [
+        "search_public_documents",
+        "export_restricted_records"
+      ],
+      "bound_at": "2026-12-15T15:35:54Z"
+    },
+    "tool_manifest": {
+      "catalog_hash": "sha256:bcf056941f613615ef01ab958b3ec4d0118de3fe5240f757f7455e49c1f6577c",
+      "tools": [
+        {
+          "tool_id": "com.agentrust.nistdemo.search_public_documents",
+          "tool_name": "search_public_documents",
+          "endpoint_id": "spiffe://agentrust-demo.local/mcp/nist-demo",
+          "schema_hash": "sha256:b94c03a584840ddbbbe37b181fd6c7ef9a856293324974f397a050afe25245f0",
+          "description_hash": "sha256:69ff8ce02bfae70994d31cd1bf4a7b8aaf9e344859ef9318184e9f25dafb47a2",
+          "version": "0.1.0",
+          "permission_scope": "search_public_documents",
+          "egress_destinations": []
+        },
+        {
+          "tool_id": "com.agentrust.nistdemo.export_restricted_records",
+          "tool_name": "export_restricted_records",
+          "endpoint_id": "spiffe://agentrust-demo.local/mcp/nist-demo",
+          "schema_hash": "sha256:1e26c5e00450bd131d6b8fe5aea3aa0ec779b8d2f9dd1efd74603a0d7a77c4d5",
+          "description_hash": "sha256:0ceb495c9ac3638f31e7b526211dfcdb6237c286b7da0ee3897b8cc3db01149c",
+          "version": "0.1.0",
+          "permission_scope": "export_restricted_records",
+          "egress_destinations": []
+        }
+      ],
+      "allow_dynamic_registration": false,
+      "rug_pull_policy": "deny-and-alert",
+      "bound_at": "2026-12-15T15:35:54Z"
+    },
+    "supply_chain": {
+      "container_image_digest": "sha256:60170755acb509f73106526cb326a3c7e24815acc3489702837fd428b2480e32",
+      "base_image_digest": null,
+      "slsa_provenance": null,
+      "sbom": {
+        "format": "cyclonedx",
+        "schema_version": "CycloneDX 1.6",
+        "document_id": "urn:uuid:3c14cc9b-bdeb-542a-8d71-3944594418a1",
+        "sbom_hash": "sha256:88cce3e08227ae6a98216d983e5784b182379ff797eb546cf3cff9b9bbb57cdb",
+        "sbom_uri": "evidence/sbom.cdx.json"
+      },
+      "mcp_servers": [],
+      "bound_at": "2026-12-15T17:09:35.930058Z"
+    }
+  },
+  "manifest_id": "01a27a59-aa3a-7d64-bb1e-e2bbe226fc59",
+  "version": "0.1",
+  "crypto_profile": "standard",
+  "signature": {
+    "algorithm": "Ed25519",
+    "key_id": "a752ab9a46ec0b0cb50bd870cfce80223738ac706209b194a2591fff7919d232",
+    "key_type": "software",
+    "signed_at": "2026-12-15T18:05:09.194481+00:00",
+    "signature_value": "pqMnISdOYqVx3q_LxyxC8RMh_CiMxRi5UKlNBHVedYtywEUTVJPiKuxWaLzwngkKgW7Ts005g8FEXFtXlhhuDg",
+    "signed_fields": [
+      "@context",
+      "@type",
+      "manifest_id",
+      "previous_manifest_id",
+      "agent_id",
+      "agent_instance_id",
+      "version",
+      "min_verifier_version",
+      "issued_at",
+      "expires_at",
+      "issuer",
+      "crypto_profile",
+      "profile",
+      "unbound_artifacts",
+      "source_bundle",
+      "artifacts",
+      "delegation_chain",
+      "hitl_record",
+      "prior_transparency_log_entry",
+      "log_retention",
+      "data_scope",
+      "operational_lifecycle",
+      "intent"
+    ]
+  }
+}

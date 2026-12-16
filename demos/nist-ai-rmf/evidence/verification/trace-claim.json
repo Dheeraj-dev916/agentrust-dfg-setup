@@ -1,0 +1,93 @@
+{
+    "cmcp_version":  "1.0",
+    "trace":  {
+                  "eat_profile":  "tag:agentrust-io.com,2026:trace-v0.2",
+                  "iat":  1797358758,
+                  "subject":  "spiffe://cmcp.gateway/tee/1f5cee049031e258",
+                  "runtime":  {
+                                  "platform":  "software-only",
+                                  "measurement":  "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                                  "firmware_version":  "software-only-dev-mode"
+                              },
+                  "policy":  {
+                                 "bundle_hash":  "sha256:6d682e7cb965bb5da93d4e5c015b685b1868f5af6ddee73d7a61de5adaaa78e0",
+                                 "enforcement_mode":  "enforce",
+                                 "version":  "0.1.0"
+                             },
+                  "data_class":  "public",
+                  "tool_transcript":  {
+                                          "hash":  "sha256:efea4c81cd310c76cf03d35c2ef21012975289b2a41e08c3cddd67d0a3f61e85",
+                                          "call_count":  2,
+                                          "entries":  [
+                                                          {
+                                                              "tool_name":  "search_public_documents",
+                                                              "data_class":  "public",
+                                                              "decision":  "allow"
+                                                          },
+                                                          {
+                                                              "tool_name":  "export_restricted_records",
+                                                              "data_class":  "confidential",
+                                                              "decision":  "deny"
+                                                          }
+                                                      ]
+                                      },
+                  "cnf":  {
+                              "jwk":  {
+                                          "kty":  "OKP",
+                                          "crv":  "Ed25519",
+                                          "x":  "H1zuBJAx4liz9n0S1iDDxaN7b_nEdoL4Yg9pdHXaEXk",
+                                          "kid":  "cmcp-1f5cee04"
+                                      }
+                          }
+              },
+    "gateway":  {
+                    "session_id":  "e514fb0b-cf7a-4440-80ff-3c75ed8eec88",
+                    "gateway_version":  "0.7.1",
+                    "sequence_number":  1,
+                    "audit_chain":  {
+                                        "root":  "65e92118e083d416db8ec4d0eb6dbfd527122704cd3a88a150d6165a14182298",
+                                        "tip":  "efea4c81cd310c76cf03d35c2ef21012975289b2a41e08c3cddd67d0a3f61e85",
+                                        "length":  4
+                                    },
+                    "call_summary":  {
+                                         "tool_calls_total":  2,
+                                         "tool_calls_allowed":  1,
+                                         "tool_calls_denied":  1,
+                                         "tool_calls_faulted":  0,
+                                         "tools_invoked":  [
+                                                               "export_restricted_records",
+                                                               "search_public_documents"
+                                                           ],
+                                         "session_max_sensitivity":  "public",
+                                         "call_graph_summary":  {
+                                                                    "compliance_domains_touched":  [
+                                                                                                       "external"
+                                                                                                   ],
+                                                                    "cross_boundary_events":  [
+
+                                                                                              ],
+                                                                    "edges_represent":  "Edges represent temporal adjacency (call order), not data provenance. A -\u003e B means B was called immediately after A within this session."
+                                                                }
+                                     },
+                    "catalog":  {
+                                    "hash":  "sha256:bcf056941f613615ef01ab958b3ec4d0118de3fe5240f757f7455e49c1f6577c",
+                                    "drift_detected":  false
+                                },
+                    "attestation_generated_at":  "2026-12-15T18:10:25.074745+00:00",
+                    "attestation_validity_seconds":  86400,
+                    "attestation_stale":  false,
+                    "catalog_exceptions":  [
+
+                                           ],
+                    "call_log_summary":  {
+                                             "total_calls":  2,
+                                             "tools_called":  [
+                                                                  "search_public_documents",
+                                                                  "export_restricted_records"
+                                                              ],
+                                             "suspicious_sequences_detected":  0
+                                         },
+                    "kill_switch_triggered":  false
+                },
+    "signature":  "1ifSjkcUszDfvYq5UfS3K7q5bm4EPJUFEEgBz3DYzunmknKyabu1iZCkCojWj0Cxzn9YPwQtunKAYecgzcv5Dw"
+}

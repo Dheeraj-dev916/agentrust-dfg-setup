@@ -1,0 +1,5 @@
+TRACE tamper detection test
+Result: PASS
+Modified field: trace.runtime.platform
+Original evidence: unchanged
+Verifier rejected tampered signature.
