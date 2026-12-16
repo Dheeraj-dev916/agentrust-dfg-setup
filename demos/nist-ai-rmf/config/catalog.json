@@ -1,0 +1,72 @@
+[
+  {
+    "tool_name": "search_public_documents",
+    "server": {
+      "display_name": "NIST Demo Mock MCP Server",
+      "transport": "stdio",
+      "spawn": {
+        "command": "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\.venv\\Scripts\\python.exe",
+        "args": [
+          "-u",
+          "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\agent\\stdio_mock_server.py"
+        ],
+        "measure_target": "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\agent\\stdio_mock_server.py"
+      }
+    },
+    "approved_definition": {
+      "description": "Search synthetic public research documents.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    "definition_hash": "sha256:9664371502e3676b7738984c44989a5b28709583d04ad34e6455f8d83a4f857a",
+    "added_at": "2026-12-15T17:58:58.678611Z",
+    "approved_by": "nist-ai-rmf-demo-owner",
+    "compliance_domain": "external",
+    "sensitivity_level": "public"
+  },
+  {
+    "tool_name": "export_restricted_records",
+    "server": {
+      "display_name": "NIST Demo Mock MCP Server",
+      "transport": "stdio",
+      "spawn": {
+        "command": "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\.venv\\Scripts\\python.exe",
+        "args": [
+          "-u",
+          "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\agent\\stdio_mock_server.py"
+        ],
+        "measure_target": "C:\\Users\\Harleen Kaur\\Desktop\\realdfg\\agentrust-dfg-setup-1\\demos\\nist-ai-rmf\\agent\\stdio_mock_server.py"
+      }
+    },
+    "approved_definition": {
+      "description": "Export synthetic restricted records.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "requested_by": {
+            "type": "string",
+            "description": "Identity requesting the export."
+          }
+        },
+        "required": [
+          "requested_by"
+        ]
+      }
+    },
+    "definition_hash": "sha256:d8bca033e84d0c7f18735cdad91e0cc85ea08ea09c43aecdd4e73b3989af51ba",
+    "added_at": "2026-12-15T17:58:58.678611Z",
+    "approved_by": "nist-ai-rmf-demo-owner",
+    "compliance_domain": "external",
+    "sensitivity_level": "confidential"
+  }
+]

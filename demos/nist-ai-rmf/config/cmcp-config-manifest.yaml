@@ -1,0 +1,17 @@
+
+policy_bundle_path: ./config/policies
+catalog_path: ./config/catalog.json
+
+listen_addr: 127.0.0.1:8445
+
+attestation:
+  provider: auto
+  enforcement_mode: enforcing
+  allow_unmeasured_spawn: true
+
+catalog:
+  drift_policy: fail_closed
+
+agent_manifest:
+  path: ./config/manifest/agent-manifest.signed.json
+  trust_anchor_path: ./config/manifest/trust-anchor.json

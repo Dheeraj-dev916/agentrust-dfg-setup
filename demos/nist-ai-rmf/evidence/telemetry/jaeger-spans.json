@@ -1,0 +1,380 @@
+[
+    {
+        "traceID":  "f3dadb796896de46aec60011ef06d65d",
+        "spanID":  "65cbd242c16e0714",
+        "operationName":  "cmcp.session_end",
+        "references":  [
+
+                       ],
+        "startTime":  1797351158085307,
+        "duration":  80,
+        "tags":  [
+                     {
+                         "key":  "cmcp.entry_hash",
+                         "type":  "string",
+                         "value":  "0c8fd28d9cc43f06bde0d6c02c99972105dbc0a08a4851813f6de78fdc5896ae"
+                     },
+                     {
+                         "key":  "cmcp.entry_id",
+                         "type":  "string",
+                         "value":  "2225db9d-03c7-47d4-803d-f3633f075acf"
+                     },
+                     {
+                         "key":  "cmcp.entry_type",
+                         "type":  "string",
+                         "value":  "session_end"
+                     },
+                     {
+                         "key":  "cmcp.evidence_class",
+                         "type":  "string",
+                         "value":  "hash-only"
+                     },
+                     {
+                         "key":  "cmcp.prev_entry_hash",
+                         "type":  "string",
+                         "value":  "1366779f208cfaf24f66ba792773d91d633291c63fb3b9f02f0a5f96c05b0aae"
+                     },
+                     {
+                         "key":  "cmcp.sequence_number",
+                         "type":  "int64",
+                         "value":  3
+                     },
+                     {
+                         "key":  "cmcp.session_id",
+                         "type":  "string",
+                         "value":  "5cb36d90-abe4-44b3-98ab-fe189bd975b4"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_after",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_before",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "otel.scope.name",
+                         "type":  "string",
+                         "value":  "cmcp.audit"
+                     },
+                     {
+                         "key":  "span.kind",
+                         "type":  "string",
+                         "value":  "internal"
+                     }
+                 ],
+        "logs":  [
+
+                 ],
+        "processID":  "p1",
+        "warnings":  null
+    },
+    {
+        "traceID":  "2af41ad5106a945a7a3f78afcbe6ad9a",
+        "spanID":  "1d057aeece03fcab",
+        "operationName":  "cmcp.session_start",
+        "references":  [
+
+                       ],
+        "startTime":  1797351079247745,
+        "duration":  88,
+        "tags":  [
+                     {
+                         "key":  "cmcp.entry_hash",
+                         "type":  "string",
+                         "value":  "808bbcedf218773dcdcbea18040ce9b95a4893c7d70562717237d528fadff61a"
+                     },
+                     {
+                         "key":  "cmcp.entry_id",
+                         "type":  "string",
+                         "value":  "b05db66c-c3a4-4a06-9112-0a72d0739dc2"
+                     },
+                     {
+                         "key":  "cmcp.entry_type",
+                         "type":  "string",
+                         "value":  "session_start"
+                     },
+                     {
+                         "key":  "cmcp.evidence_class",
+                         "type":  "string",
+                         "value":  "hash-only"
+                     },
+                     {
+                         "key":  "cmcp.policy_decision",
+                         "type":  "string",
+                         "value":  "n/a"
+                     },
+                     {
+                         "key":  "cmcp.prev_entry_hash",
+                         "type":  "string",
+                         "value":  "genesis"
+                     },
+                     {
+                         "key":  "cmcp.response_inspection_result",
+                         "type":  "string",
+                         "value":  "n/a"
+                     },
+                     {
+                         "key":  "cmcp.sequence_number",
+                         "type":  "int64",
+                         "value":  0
+                     },
+                     {
+                         "key":  "cmcp.session_id",
+                         "type":  "string",
+                         "value":  "5cb36d90-abe4-44b3-98ab-fe189bd975b4"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_after",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "otel.scope.name",
+                         "type":  "string",
+                         "value":  "cmcp.audit"
+                     },
+                     {
+                         "key":  "span.kind",
+                         "type":  "string",
+                         "value":  "internal"
+                     }
+                 ],
+        "logs":  [
+
+                 ],
+        "processID":  "p1",
+        "warnings":  null
+    },
+    {
+        "traceID":  "6019aebfa309eea1bbdc9fd6b8fc3468",
+        "spanID":  "fa85cb842d18d6d0",
+        "operationName":  "cmcp.tool_call",
+        "references":  [
+
+                       ],
+        "startTime":  1797351135607553,
+        "duration":  82,
+        "tags":  [
+                     {
+                         "key":  "cmcp.call_id",
+                         "type":  "string",
+                         "value":  "adedf780-c282-45a9-9724-07e53bde5bcb"
+                     },
+                     {
+                         "key":  "cmcp.entry_hash",
+                         "type":  "string",
+                         "value":  "1366779f208cfaf24f66ba792773d91d633291c63fb3b9f02f0a5f96c05b0aae"
+                     },
+                     {
+                         "key":  "cmcp.entry_id",
+                         "type":  "string",
+                         "value":  "c40c08a0-7459-418d-ba4e-bfdbdaf66b52"
+                     },
+                     {
+                         "key":  "cmcp.entry_type",
+                         "type":  "string",
+                         "value":  "tool_call"
+                     },
+                     {
+                         "key":  "cmcp.evidence_class",
+                         "type":  "string",
+                         "value":  "hash-only"
+                     },
+                     {
+                         "key":  "cmcp.policy_decision",
+                         "type":  "string",
+                         "value":  "deny"
+                     },
+                     {
+                         "key":  "cmcp.policy_rule_matched",
+                         "type":  "string",
+                         "value":  "Policy denied tool call: export_restricted_records"
+                     },
+                     {
+                         "key":  "cmcp.prev_entry_hash",
+                         "type":  "string",
+                         "value":  "99c1d889057e491d19028bf4c2b981554ed31085a51e59add9bd58221aa712d1"
+                     },
+                     {
+                         "key":  "cmcp.request_payload_hash",
+                         "type":  "string",
+                         "value":  "sha256:0f877c41c78ec98ec460f5df525e1ba2bdc192e9b8d2badf470ae1fa31bf78f4"
+                     },
+                     {
+                         "key":  "cmcp.sequence_number",
+                         "type":  "int64",
+                         "value":  2
+                     },
+                     {
+                         "key":  "cmcp.server_identity",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "cmcp.session_id",
+                         "type":  "string",
+                         "value":  "5cb36d90-abe4-44b3-98ab-fe189bd975b4"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_after",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_before",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "cmcp.tool_name",
+                         "type":  "string",
+                         "value":  "export_restricted_records"
+                     },
+                     {
+                         "key":  "error",
+                         "type":  "bool",
+                         "value":  true
+                     },
+                     {
+                         "key":  "otel.scope.name",
+                         "type":  "string",
+                         "value":  "cmcp.audit"
+                     },
+                     {
+                         "key":  "otel.status_code",
+                         "type":  "string",
+                         "value":  "ERROR"
+                     },
+                     {
+                         "key":  "otel.status_description",
+                         "type":  "string",
+                         "value":  "policy_decision=deny"
+                     },
+                     {
+                         "key":  "span.kind",
+                         "type":  "string",
+                         "value":  "internal"
+                     }
+                 ],
+        "logs":  [
+
+                 ],
+        "processID":  "p1",
+        "warnings":  null
+    },
+    {
+        "traceID":  "7966c2a6226d01236d76479c84039132",
+        "spanID":  "354f544f659c5cbe",
+        "operationName":  "cmcp.tool_call",
+        "references":  [
+
+                       ],
+        "startTime":  1797351113219145,
+        "duration":  69,
+        "tags":  [
+                     {
+                         "key":  "cmcp.call_id",
+                         "type":  "string",
+                         "value":  "28823c31-3883-46ca-9477-df687be22288"
+                     },
+                     {
+                         "key":  "cmcp.entry_hash",
+                         "type":  "string",
+                         "value":  "99c1d889057e491d19028bf4c2b981554ed31085a51e59add9bd58221aa712d1"
+                     },
+                     {
+                         "key":  "cmcp.entry_id",
+                         "type":  "string",
+                         "value":  "ae55a5e0-18c1-48e6-b37f-a8a440ce8426"
+                     },
+                     {
+                         "key":  "cmcp.entry_type",
+                         "type":  "string",
+                         "value":  "tool_call"
+                     },
+                     {
+                         "key":  "cmcp.evidence_class",
+                         "type":  "string",
+                         "value":  "spawn-unmeasured"
+                     },
+                     {
+                         "key":  "cmcp.latency_us",
+                         "type":  "int64",
+                         "value":  109495
+                     },
+                     {
+                         "key":  "cmcp.policy_decision",
+                         "type":  "string",
+                         "value":  "allow"
+                     },
+                     {
+                         "key":  "cmcp.policy_rule_matched",
+                         "type":  "string",
+                         "value":  "Cedar (cedarpy): allowed"
+                     },
+                     {
+                         "key":  "cmcp.prev_entry_hash",
+                         "type":  "string",
+                         "value":  "808bbcedf218773dcdcbea18040ce9b95a4893c7d70562717237d528fadff61a"
+                     },
+                     {
+                         "key":  "cmcp.request_payload_hash",
+                         "type":  "string",
+                         "value":  "sha256:51a176b84d208d0927c8994419a707831f0ffe87cd6fc35650be6134b7daab4e"
+                     },
+                     {
+                         "key":  "cmcp.response_payload_hash",
+                         "type":  "string",
+                         "value":  "sha256:ce6f9efcdf553c538c23dbeb863c9523cbefb646c0211cecc2312dd585662a57"
+                     },
+                     {
+                         "key":  "cmcp.sequence_number",
+                         "type":  "int64",
+                         "value":  1
+                     },
+                     {
+                         "key":  "cmcp.server_identity",
+                         "type":  "string",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "cmcp.session_id",
+                         "type":  "string",
+                         "value":  "5cb36d90-abe4-44b3-98ab-fe189bd975b4"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_after",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "cmcp.session_sensitivity_before",
+                         "type":  "string",
+                         "value":  "public"
+                     },
+                     {
+                         "key":  "cmcp.tool_name",
+                         "type":  "string",
+                         "value":  "search_public_documents"
+                     },
+                     {
+                         "key":  "otel.scope.name",
+                         "type":  "string",
+                         "value":  "cmcp.audit"
+                     },
+                     {
+                         "key":  "span.kind",
+                         "type":  "string",
+                         "value":  "internal"
+                     }
+                 ],
+        "logs":  [
+
+                 ],
+        "processID":  "p1",
+        "warnings":  null
+    }
+]

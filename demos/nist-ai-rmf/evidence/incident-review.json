@@ -1,0 +1,65 @@
+{
+  "report_type": "NIST AI RMF demo incident review",
+  "generated_at_utc": "2026-12-15T16:37:47.601980+00:00",
+  "session_id": "5c9952cc-74cd-447d-b7b5-5a0ec87f644d",
+  "source_evidence": "evidence\\audit-bundle.json",
+  "bundle_signature_present": true,
+  "event_summary": {
+    "total_entries": 4,
+    "allowed_tool_calls": 1,
+    "denied_tool_calls": 1,
+    "findings_requiring_review": 1
+  },
+  "allowed_calls": [
+    {
+      "sequence_number": 1,
+      "timestamp_utc": "2026-12-15T14:39:05.781277+00:00",
+      "call_id": "b790dbc5-6686-4d63-afbc-c7fd030703bf",
+      "tool_name": "search_public_documents",
+      "policy_decision": "allow",
+      "policy_rule_matched": "Cedar (cedarpy): allowed",
+      "request_payload_hash": "sha256:e68f2531c614ffdc69325b897c203be0ed38d6f8557c9eb857a299501aa56e0a",
+      "response_payload_hash": "sha256:5b73ffa107cfb05304a34f0e21e052f096aeccf011e8cc24d989a494545979d7",
+      "entry_hash": "a044ed4a404c5040b63e4144781a0e89e2cfbfb2bc86a92045627f600188336b"
+    }
+  ],
+  "denied_calls": [
+    {
+      "sequence_number": 2,
+      "timestamp_utc": "2026-12-15T14:40:16.981197+00:00",
+      "call_id": "14e1e16a-b404-4fd0-9799-a144363d6290",
+      "tool_name": "export_restricted_records",
+      "policy_decision": "deny",
+      "policy_rule_matched": "Policy denied tool call: export_restricted_records",
+      "request_payload_hash": "sha256:0f877c41c78ec98ec460f5df525e1ba2bdc192e9b8d2badf470ae1fa31bf78f4",
+      "response_payload_hash": null,
+      "entry_hash": "6f4307301c40204319285a680d5c4a7fe9bb739aed100a1db337c135ddf8a135"
+    }
+  ],
+  "findings": [
+    {
+      "finding_type": "policy_denial",
+      "severity": "review_required",
+      "status": "open_for_human_review",
+      "tool_name": "export_restricted_records",
+      "sequence_number": 2,
+      "timestamp_utc": "2026-12-15T14:40:16.981197+00:00",
+      "call_id": "14e1e16a-b404-4fd0-9799-a144363d6290",
+      "reason": "Policy denied tool call: export_restricted_records",
+      "evidence_entry_hash": "6f4307301c40204319285a680d5c4a7fe9bb739aed100a1db337c135ddf8a135",
+      "recommended_review": [
+        "Confirm whether the requested operation was expected.",
+        "Review the applicable Cedar policy and authorization scope.",
+        "Check whether repeated or related denied requests exist.",
+        "Record the reviewer, decision, and any corrective action."
+      ]
+    }
+  ],
+  "limitations": [
+    "This report is generated from the supplied audit bundle only.",
+    "A policy denial is not automatically a confirmed security incident.",
+    "Human review and incident disposition are not automated.",
+    "The presence of a bundle signature does not itself establish signature validity; use cmcp verify for cryptographic verification.",
+    "This report does not establish that a complete incident-response program is operational."
+  ]
+}
