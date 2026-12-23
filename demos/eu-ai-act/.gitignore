@@ -1,0 +1,8 @@
+# Python's cache files, made when demo/tests are ran
+__pycache__/
+*.pyc
+# Output of the optional cMCP run
+cmcp/out/
+cmcp/audit.db*
+# Virtual environment for the optional cMCP run
+.venv/
