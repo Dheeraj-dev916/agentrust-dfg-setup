@@ -1,5 +1,13 @@
 # GDPR Compliance Mapping Table
 
+> **Metadata**
+> - **Last reviewed:** `2026-12-23`
+> - **Source baseline:** [`docs/research/gdpr-ai-scope.md`](../research/gdpr-ai-scope.md)
+> - **Demo baseline:** [`demos/gdpr/`](../../demos/gdpr/README.md)
+> - **Status:** Draft
+> - **Guide path note:** This document references `guides/gdpr-compliance-guide.md` to match repository `README.md` and `CONTRIBUTING.md`.
+> - **Spec version note:** Exact version numbers for `agentrust-trace` / `TRACE`, `agent-manifest`, `cMCP`, `cA2A`, and `agentrust-telemetry` are **pending maintainer confirmation**.
+
 > [!IMPORTANT]
 >
 > **Not legal advice.** This mapping table is technical documentation written by student volunteers for the AgenTrust open-source project. It is not legal advice, and it does not certify or guarantee compliance with the General Data Protection Regulation (GDPR) or any other law. Consult a qualified lawyer or Data Protection Officer (DPO) before relying on it.
@@ -28,13 +36,13 @@ Each provision is evaluated across two distinct dimensions:
 | **Not Supported** | **No** | No documented AgenTrust capability addresses the requirement, or the feature is outside AgenTrust's technical scope. |
 | **NA** | **No** *(N/A to technical layer)* | The provision governs purely statutory or organisational duties (such as appointing a DPO) that a software gateway cannot perform. |
 
-> **Repo alignment note:** As of 2026-12-15, `docs/compliance/` contains no sibling compliance tables. [`guides/TEMPLATE.md`](../../guides/TEMPLATE.md) and [`CONTRIBUTING.md`](../../CONTRIBUTING.md) use a 4-column table (`Rule | How AgenTrust helps | Proof it leaves | Covered?` with `Yes`, `Partly`, `No`) for guides under `guides/`. This file uses the `Supported` / `Partially Supported` / `Not Supported` / `NA` labels required by `KAN-24` and maps them directly to `Yes` / `Partly` / `No` via the table above.
+> **Repo alignment note:** As of 2026-12-15, `docs/compliance/` contains no sibling compliance tables. [`guides/TEMPLATE.md`](../../guides/TEMPLATE.md) and [`CONTRIBUTING.md`](../../CONTRIBUTING.md) use a 4-column table (`Rule | How AgenTrust helps | Proof it leaves | Covered?` with `Yes`, `Partly`, `No`) for guides under `guides/`. This file uses the `Supported` / `Partially Supported` / `Not Supported` / `NA` labels and maps them directly to `Yes` / `Partly` / `No` via the table above.
 
 ---
 
 ## 2. Summary Compliance Matrix
 
-The matrix is organised into **Tier 1 (Core `KAN-24` Acceptance Criteria)** and **Tier 2 (Supporting & Boundary Provisions)** required to interpret Tier 1 and `demos/gdpr/` accurately.
+The matrix is organised into **Tier 1 (Core Acceptance Criteria)** and **Tier 2 (Supporting & Boundary Provisions)** required to interpret Tier 1 and `demos/gdpr/` accurately.
 
 | GDPR Provision | Obligation Summary | Status | Demo Evidence | Key Scope & Boundary Note |
 |---|---|---|---|---|
@@ -57,7 +65,7 @@ The matrix is organised into **Tier 1 (Core `KAN-24` Acceptance Criteria)** and 
 | **Arts. 37–39**<br>Data Protection Officer (DPO) | Designate, position, and involve a DPO where required by law. | **NA** | **Not demonstrated** | Statutory governance role outside the scope of a technical gateway or runtime layer. |
 
 ### Provisions Not Assessed in Full Detail Above
-To keep this table focused on the `KAN-24` core scope and `demos/gdpr/` artifacts, the following GDPR provisions from `docs/research/gdpr-ai-scope.md` are **not mapped as standalone rows** here and remain controller responsibilities unless noted: **Art. 5(1)(a)** (lawfulness, fairness, transparency), **Art. 5(1)(d)** (accuracy of probabilistic LLM outputs), **Arts. 12–14** (transparency notices and statutory response timelines), **Art. 16** (rectification), **Arts. 18–21** (restriction, recipient notification, portability, objection), **Art. 28** (processor agreements with hosted LLM providers), **Arts. 33–34** (breach notification), and **Arts. 44–49** (international data transfers).
+To keep this table focused on the core scope and `demos/gdpr/` artifacts, the following GDPR provisions from [`docs/research/gdpr-ai-scope.md`](../research/gdpr-ai-scope.md) are **not mapped as standalone rows** here and remain controller responsibilities unless noted: **Art. 5(1)(a)** (lawfulness, fairness, transparency — see Section 3 *Art. 5* of [`gdpr-ai-scope.md`](../research/gdpr-ai-scope.md)), **Art. 5(1)(d)** (accuracy of probabilistic LLM outputs — see Section 3 *Art. 5* of [`gdpr-ai-scope.md`](../research/gdpr-ai-scope.md)), **Arts. 12–14** (transparency notices and statutory response timelines), **Art. 16** (rectification), **Arts. 18–21** (restriction, recipient notification, portability, objection), **Art. 28** (processor agreements with hosted LLM providers), **Arts. 33–34** (breach notification), and **Arts. 44–49** (international data transfers).
 
 ---
 
@@ -75,11 +83,11 @@ To keep this table focused on the `KAN-24` core scope and `demos/gdpr/` artifact
 - **Sources:** GDPR Art. 5(1)(c), Art. 4(5), Recital 26; EDPB Opinion 28/2024, paras. 97–98 (sources checked 2026-12-13).
 
 #### Art. 17 — Right to Erasure ("Right to Be Forgotten")
-- **Status:** `Not Supported` | **Demo Evidence:** `Not demonstrated` *(no erasure workflow exists in `demos/gdpr/`; open Jira scope discrepancy noted below)*
+- **Status:** `Not Supported` | **Demo Evidence:** `Not demonstrated` *(no erasure workflow exists in `demos/gdpr/`)*
 - **How AgenTrust Helps:**
   - **Spec:** End-to-end deletion across operational databases, vector stores, model weights, and backups is not a specified AgenTrust capability.
   - **Demo:** `demos/gdpr/` implements no erasure script, vector index purge, or cache eviction. Both `demos/gdpr/README.md` and `verify.py` (`write_findings`) explicitly note that retention and erasure handling are outside the exercise. Deleting records from append-only `out/audit.jsonl` would break the SHA-256 hash chain in `verify_chain()`.
-  - **Jira Alignment Note:** Downstream demo ticket `KAN-26` references simulated Art. 17 erasure against a mock vector store/cache. Even if added as demo application code, storage-layer deletion remains a controller/application responsibility rather than an AgenTrust capability, so this row remains `Not Supported`.
+  - **Scope Note:** Even if simulated Art. 17 erasure against a mock vector store/cache were added as demo application code, storage-layer deletion remains a controller/application responsibility rather than an AgenTrust capability, so this row remains `Not Supported`.
 - **Proof It Leaves:** None for erasure execution. (`out/audit.jsonl` avoids raw PII by storing keyed HMAC pseudonyms and field names only, which is compatible with erasure-minimising log design without implementing erasure itself.)
 - **Organisational & DPIA Dependency:** Controller must implement cascading deletion across databases, agent memory, and vector stores (including index compaction/rebuilds); exclude personal data from fine-tuning sets (frozen model weights cannot trivially delete single rows); manage backup cycles and third-party LLM retention (Art. 28); and document audit-log retention bases (for example, assessing with legal counsel whether Art. 17(3)(e) legal claims or legitimate-interest/security grounds may be argued for retaining pseudonymised logs) plus HMAC key lifecycle in a DPIA.
 - **Sources:** GDPR Art. 17, Art. 19, Recital 26; EDPB Opinion 28/2024, paras. 34, 102, 107, 114; EDPB ChatGPT Taskforce Report, para. 7 (sources checked 2026-12-13).
@@ -87,7 +95,7 @@ To keep this table focused on the `KAN-24` core scope and `demos/gdpr/` artifact
 #### Art. 22 — Automated Individual Decision-Making & Profiling
 - **Status:** `Partially Supported` *(narrowly scoped to recording that an approval step occurred)* | **Demo Evidence:** `Not demonstrated`
 - **How AgenTrust Helps:**
-  - **Spec:** AgenTrust Agent Manifests (`cA2A` / `TRACE` approval-lifecycle records; confirm exact schema attribution against published spec) can record whether a human-approval event preceded a gated action.
+  - **Spec:** AgenTrust Agent Manifests (`cA2A` / `TRACE` approval-lifecycle records; **pending maintainer confirmation** of published `cA2A` / `TRACE` spec versions and exact schema attribution) can record whether a human-approval event preceded a gated action.
   - **Demo:** `access_request.py` gates Art. 15 data-copy assembly behind `Gateway(officer=True)` (`role="privacy_officer"`) and a non-empty `--approved-by` CLI string (not backed by identity-provider authentication). Releasing a subject's own data to them is not an automated decision about them, so **this demo gate is not Art. 22 evidence**.
 - **Proof It Leaves:** `human_approval` event in `out/audit.jsonl` containing `approver_id` (keyed HMAC pseudonym of `--approved-by.strip()`), role, timestamp, and `policy_bundle_hash`. In `demos/gdpr/`, this evidences access control and accountability (Arts. 5(2), 25, 32), not Art. 22 compliance.
 - **Organisational & DPIA Dependency:** Technical approval logs prove only that a human step was recorded—not that human oversight was *meaningful* rather than a rubber stamp. Controller must determine legally whether an agent output or score has legal or similarly significant effects (including scores relied upon by third parties per CJEU *SCHUFA*, Case C-634/21), ensure reviewers have real authority and competence to override outputs (WP251rev.01), enforce Art. 22(4) restrictions on special-category data, and conduct a mandatory DPIA under Art. 35(3)(a).
