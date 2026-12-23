@@ -18,7 +18,7 @@
     body { margin: 0; }
     header, main, footer { width: min(66rem, 100% - 2rem); margin-inline: auto; }
     header { padding: 3.5rem 0 2rem; }
-    h1 { max-width: 17ch; margin: .4rem 0 .8rem; font-size: 3rem; line-height: 1.03; letter-spacing: -.05em; }
+    h1 { max-width: 19ch; margin: .4rem 0 .8rem; font-size: 2.8rem; line-height: 1.05; letter-spacing: -.045em; }
     h2 { margin: 0 0 .4rem; font-size: 1.6rem; letter-spacing: -.025em; }
     h3 { margin: 0 0 .6rem; font-size: 1rem; }
     p { max-width: 65ch; line-height: 1.55; }
@@ -64,7 +64,7 @@
     footer { border-top: 1px solid var(--border); padding: .75rem 0 2rem; }
     @media (max-width: 40rem) {
       header { padding-top: 2rem; }
-      h1 { font-size: 2.25rem; }
+      h1 { font-size: 2.2rem; }
       .pair { grid-template-columns: 1fr; gap: .5rem; }
       .comparison th, .comparison td { padding-inline: .35rem; }
       .hidden-value { width: 2.1rem; }
@@ -73,40 +73,55 @@
 </head>
 <body>
   <header>
-    <small>AgenTrust / GDPR demo</small>
-    <h1>What can the support agent see?</h1>
-    <p>Follow a synthetic customer through a support lookup, the signed audit trail, and a privacy officer’s access request.</p>
+    <small>AgenTrust / GDPR demo (local stdlib simulation · not legal advice)</small>
+    <h1>What can the support agent see — and erase?</h1>
+    <p>Follow synthetic customers through tool-call PII masking, scrubbed mock memory writes, an Art. 15 access extract, simulated Art. 17 erasure, and signed audit verification.</p>
     <nav aria-label="Walkthrough">
       <a href="#agent">Agent view</a>
-      <a href="#audit">Audit trail</a>
+      <a href="#memory">Mock memory</a>
       <a href="#access">Access request</a>
+      <a href="#erasure">Erasure</a>
+      <a href="#audit">Audit trail</a>
     </nav>
   </header>
   <main>
     <section id="agent">
       <h2>Agent view</h2>
-      <p>Here’s what the agent asked for across three lookups for the same customer.</p>
+      <p>Here is what the support agent asked for across three lookups for the same synthetic customer.</p>
       <table class="comparison">
         <thead><tr><th scope="col">Requested field</th><th scope="col">Policy</th><th scope="col">What the agent received</th></tr></thead>
         <tbody>$comparison</tbody>
       </table>
-      <h3>Tool calls</h3>
+      <h3>Tool &amp; memory calls</h3>
       $lookups
     </section>
-    <section id="audit">
-      <h2>Audit trail</h2>
-      <p>The gateway recorded every call, including denials. Verification edited and deleted records in temporary copies of the log.</p>
-      <ul class="checks">$checks</ul>
-      <details><summary>Inspect this run’s six audit records</summary>$audit</details>
+    <section id="memory">
+      <h2>Mock agent memory interception</h2>
+      <p>Synthetic email, phone, and national ID patterns are scrubbed before persisting to <code>out/memory_store.json</code>. This simulates prompt/memory interception locally (no live LLM or vector database).</p>
+      <details><summary>Scrubbed memory entry written for C003</summary>$memory_entry</details>
+      <details><summary>Memory entries remaining after erasure</summary>$memory_remaining</details>
     </section>
     <section id="access">
-      <h2>Access request</h2>
-      <p>The privacy officer’s approved read produced a full copy for one customer. The approval and read appear in audit record #$access_index.</p>
-      <details><summary>View the full synthetic record</summary>$copy</details>
-      <details><summary>View what the controller still needs to complete</summary>$information</details>
-      <p><a href="$report_file">Open the Markdown report</a> · <a href="findings.md">Open the findings</a></p>
+      <h2>Access request (Art. 15)</h2>
+      <p>The privacy officer’s approved read (audit record #$access_index) generated <code>$report_name.json/.md</code> with the data copy plus matching pseudonymised audit history. Those files were later purged during C003’s erasure step below.</p>
+      <details><summary>View the full synthetic record (snapshot before erasure)</summary>$copy</details>
+      <details><summary>View matching pseudonymised audit history</summary>$audit_history</details>
+      <details><summary>View supplementary information &amp; excluded system fields</summary>$information</details>
+    </section>
+    <section id="erasure">
+      <h2>Erasure lifecycle (Art. 17 &amp; Art. 19 placeholder)</h2>
+      <p>Audit record #$erasure_index purged C003’s memory entry, simulated cache, and prior access reports. Audit record #$held_index retained C004’s record under an Art. 17(3) <code>legal_hold</code> tag.</p>
+      <details><summary>Allowed erasure receipt (C003)</summary>$erasure_summary</details>
+      <details><summary>Retained legal-hold receipt (C004)</summary>$held_summary</details>
+    </section>
+    <section id="audit">
+      <h2>Audit trail &amp; verification</h2>
+      <p>The gateway recorded every call, including denials and legal-hold refusals, using ephemeral in-memory session keys. Verification tested edited decisions, deleted records, tail truncation, and pre-deletion-snapshot erasure checks.</p>
+      <ul class="checks">$checks</ul>
+      <details><summary>Inspect this run’s $record_count audit records</summary>$audit</details>
+      <p><a href="findings.md">Open the findings summary</a></p>
     </section>
   </main>
-  <footer><p>Synthetic data and simulated controls. The controller assembles the final access response.</p></footer>
+  <footer><p>Synthetic data and simulated local controls only. Not legal advice. Retained HMAC-pseudonymised audit records remain personal data to anyone holding the key (not anonymised).</p></footer>
 </body>
 </html>
