@@ -24,9 +24,27 @@
     "allow_classification": "public",
     "redact_fields": ["email", "phone"]
   },
+  "memory": {
+    "tools": ["write_memory", "read_memory"],
+    "write_roles": [
+      {"role": "support_agent", "purpose": "customer_support"}
+    ],
+    "read_roles": [
+      {"role": "support_agent", "purpose": "customer_support"},
+      {"role": "privacy_officer", "purpose": "subject_access"},
+      {"role": "privacy_officer", "purpose": "subject_erasure"}
+    ],
+    "scrub_patterns": ["email", "phone", "national_id"]
+  },
   "access_request": {
     "role": "privacy_officer",
     "purpose": "subject_access",
     "require_human_approval": true
+  },
+  "erasure_request": {
+    "role": "privacy_officer",
+    "purpose": "subject_erasure",
+    "require_human_approval": true,
+    "hold_retention_tags": ["legal_hold", "statutory_retention"]
   }
 }
