@@ -1,0 +1,50 @@
+{
+  "default": "deny",
+  "fields": {
+    "customer_id": "public",
+    "first_name": "public",
+    "last_name": "personal",
+    "email": "personal",
+    "phone": "personal",
+    "address": "personal",
+    "city": "public",
+    "date_of_birth": "personal",
+    "national_id": "restricted",
+    "health_note": "special_category",
+    "marketing_consent": "personal",
+    "plan": "public",
+    "order_count": "public",
+    "orders": "personal",
+    "source": "personal"
+  },
+  "support": {
+    "role": "support_agent",
+    "purpose": "customer_support",
+    "tools": ["lookup_customer", "search_customers"],
+    "allow_classification": "public",
+    "redact_fields": ["email", "phone"]
+  },
+  "memory": {
+    "tools": ["write_memory", "read_memory"],
+    "write_roles": [
+      {"role": "support_agent", "purpose": "customer_support"}
+    ],
+    "read_roles": [
+      {"role": "support_agent", "purpose": "customer_support"},
+      {"role": "privacy_officer", "purpose": "subject_access"},
+      {"role": "privacy_officer", "purpose": "subject_erasure"}
+    ],
+    "scrub_patterns": ["email", "phone", "national_id"]
+  },
+  "access_request": {
+    "role": "privacy_officer",
+    "purpose": "subject_access",
+    "require_human_approval": true
+  },
+  "erasure_request": {
+    "role": "privacy_officer",
+    "purpose": "subject_erasure",
+    "require_human_approval": true,
+    "hold_retention_tags": ["legal_hold", "statutory_retention"]
+  }
+}

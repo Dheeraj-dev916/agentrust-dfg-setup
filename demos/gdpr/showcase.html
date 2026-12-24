@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgenTrust · GDPR demo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: oklch(25% .021 172);
+      background: oklch(98% .015 92);
+      --border: oklch(86% .023 167);
+      --muted: oklch(43% .034 171);
+      --accent: oklch(40% .087 168);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header, main, footer { width: min(66rem, 100% - 2rem); margin-inline: auto; }
+    header { padding: 3.5rem 0 2rem; }
+    h1 { max-width: 19ch; margin: .4rem 0 .8rem; font-size: 2.8rem; line-height: 1.05; letter-spacing: -.045em; }
+    h2 { margin: 0 0 .4rem; font-size: 1.6rem; letter-spacing: -.025em; }
+    h3 { margin: 0 0 .6rem; font-size: 1rem; }
+    p { max-width: 65ch; line-height: 1.55; }
+    p, small { color: var(--muted); }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; margin-top: 1.5rem; }
+    section { border-top: 1px solid var(--border); padding: 1.7rem 0 2.1rem; }
+    section > p { margin-top: 0; margin-bottom: 1.3rem; }
+    details { border-bottom: 1px solid var(--border); }
+    summary { cursor: pointer; font-weight: 650; padding: .85rem .65rem; }
+    summary:hover { background: oklch(95% .023 166); }
+    summary small { margin-left: .6rem; font-weight: 450; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .pair { display: grid; grid-template-columns: 1fr 1.45fr; gap: 1.6rem; padding: .75rem .65rem; }
+    .pair > div { min-width: 0; }
+    pre {
+      margin: 0 0 1rem; padding: 1rem; max-height: 27rem; overflow: auto;
+      background: oklch(95% .018 166); border: 1px solid var(--border);
+      border-radius: .45rem; white-space: pre-wrap; overflow-wrap: anywhere;
+      font: .88rem/1.55 ui-monospace, monospace;
+    }
+    ul { padding: 0; list-style: none; margin: 0 0 1rem; }
+    li { padding: .38rem 0; }
+    .decisions li { display: flex; justify-content: space-between; gap: 1rem; }
+    .checks strong { display: inline-block; margin-right: .35rem; }
+    .comparison {
+      width: 100%; border-collapse: collapse; margin: 0 0 1.5rem;
+      font-size: .92rem; text-align: left;
+    }
+    .comparison th, .comparison td { padding: .65rem .75rem; border-bottom: 1px solid var(--border); }
+    .comparison thead { background: oklch(95% .023 166); }
+    .comparison tbody th { font-weight: 550; }
+    .status { display: inline-block; border-radius: .25rem; padding: .16rem .38rem; font-weight: 700; }
+    .status.allow { background: oklch(94% .043 165); }
+    .status.redact { background: oklch(94% .05 87); }
+    .status.deny { background: oklch(94% .041 32); }
+    .received { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+    .received code { overflow-wrap: anywhere; }
+    .hidden-value { width: 3.5rem; height: .7rem; background: oklch(35% .022 172); border-radius: .13rem; }
+    .allow { color: var(--accent); }
+    .redact { color: oklch(43% .09 66); }
+    .deny { color: oklch(43% .12 30); }
+    footer { border-top: 1px solid var(--border); padding: .75rem 0 2rem; }
+    @media (max-width: 40rem) {
+      header { padding-top: 2rem; }
+      h1 { font-size: 2.2rem; }
+      .pair { grid-template-columns: 1fr; gap: .5rem; }
+      .comparison th, .comparison td { padding-inline: .35rem; }
+      .hidden-value { width: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <small>AgenTrust / GDPR demo (local stdlib simulation · not legal advice)</small>
+    <h1>What can the support agent see — and erase?</h1>
+    <p>Follow synthetic customers through tool-call PII masking, scrubbed mock memory writes, an Art. 15 access extract, simulated Art. 17 erasure, and signed audit verification.</p>
+    <nav aria-label="Walkthrough">
+      <a href="#agent">Agent view</a>
+      <a href="#memory">Mock memory</a>
+      <a href="#access">Access request</a>
+      <a href="#erasure">Erasure</a>
+      <a href="#audit">Audit trail</a>
+    </nav>
+  </header>
+  <main>
+    <section id="agent">
+      <h2>Agent view</h2>
+      <p>Here is what the support agent asked for across three lookups for the same synthetic customer.</p>
+      <table class="comparison">
+        <thead><tr><th scope="col">Requested field</th><th scope="col">Policy</th><th scope="col">What the agent received</th></tr></thead>
+        <tbody>$comparison</tbody>
+      </table>
+      <h3>Tool &amp; memory calls</h3>
+      $lookups
+    </section>
+    <section id="memory">
+      <h2>Mock agent memory interception</h2>
+      <p>Synthetic email, phone, and national ID patterns are scrubbed before persisting to <code>out/memory_store.json</code>. This simulates prompt/memory interception locally (no live LLM or vector database).</p>
+      <details><summary>Scrubbed memory entry written for C003</summary>$memory_entry</details>
+      <details><summary>Memory entries remaining after erasure</summary>$memory_remaining</details>
+    </section>
+    <section id="access">
+      <h2>Access request (Art. 15)</h2>
+      <p>The privacy officer’s approved read (audit record #$access_index) generated <code>$report_name.json/.md</code> with the data copy plus matching pseudonymised audit history. Those files were later purged during C003’s erasure step below.</p>
+      <details><summary>View the full synthetic record (snapshot before erasure)</summary>$copy</details>
+      <details><summary>View matching pseudonymised audit history</summary>$audit_history</details>
+      <details><summary>View supplementary information &amp; excluded system fields</summary>$information</details>
+    </section>
+    <section id="erasure">
+      <h2>Erasure lifecycle (Art. 17 &amp; Art. 19 placeholder)</h2>
+      <p>Audit record #$erasure_index purged C003’s memory entry, simulated cache, and prior access reports. Audit record #$held_index retained C004’s record under an Art. 17(3) <code>legal_hold</code> tag.</p>
+      <details><summary>Allowed erasure receipt (C003)</summary>$erasure_summary</details>
+      <details><summary>Retained legal-hold receipt (C004)</summary>$held_summary</details>
+    </section>
+    <section id="audit">
+      <h2>Audit trail &amp; verification</h2>
+      <p>The gateway recorded every call, including denials and legal-hold refusals, using ephemeral in-memory session keys. Verification tested edited decisions, deleted records, tail truncation, and pre-deletion-snapshot erasure checks.</p>
+      <ul class="checks">$checks</ul>
+      <details><summary>Inspect this run’s $record_count audit records</summary>$audit</details>
+      <p><a href="findings.md">Open the findings summary</a></p>
+    </section>
+  </main>
+  <footer><p>Synthetic data and simulated local controls only. Not legal advice. Retained HMAC-pseudonymised audit records remain personal data to anyone holding the key (not anonymised).</p></footer>
+</body>
+</html>
